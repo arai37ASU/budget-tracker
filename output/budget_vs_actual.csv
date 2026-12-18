@@ -1,0 +1,9 @@
+account_id,account_name,annual_budget,actual,encumbered,committed,remaining,percent_used,status
+5100,Salaries,1250000.0,599943.69,0.0,599943.69,650056.31,48.0,Within budget
+5200,Benefits,380000.0,179983.12,0.0,179983.12,200016.88,47.4,Within budget
+5300,Software Licenses,240000.0,59067.32,18000.0,77067.32,162932.68,32.1,Within budget
+5400,Computer Hardware,150000.0,49257.54,105000.0,154257.54,-4257.54,102.8,Over budget
+5500,Travel,60000.0,37501.73,0.0,37501.73,22498.27,62.5,Within budget
+5600,Training,30000.0,5698.83,4500.0,10198.83,19801.17,34.0,Within budget
+5700,Office Supplies,24000.0,8204.91,0.0,8204.91,15795.09,34.2,Within budget
+5800,Contract Services,300000.0,166192.65,45000.0,211192.65,88807.35,70.4,Within budget

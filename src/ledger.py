@@ -73,7 +73,7 @@ def trial_balance(ledger, accounts):
 
     If the ledger balances, the two columns have the same total.
     """
-    sums = ledger.groupby("account_id", as_index=False)[["debit", "credit"]].sum()
+    sums = ledger.groupby("account_id", as_index=False)[["debit", "credit"]].sum().round(2)
     # Outer join so an account missing from the chart still shows up
     # instead of silently dropping out of the totals.
     tb = accounts.merge(sums, on="account_id", how="outer")

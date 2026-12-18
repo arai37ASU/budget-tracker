@@ -1,0 +1,14 @@
+account_id,account_name,account_type,normal_balance,total_debits,total_credits,debit_balance,credit_balance
+1000,Cash,Asset,Debit,2684640.0,1079967.87,1604672.13,0.0
+2000,Accounts Payable,Liability,Credit,139219.53,166192.65,0.0,26973.12
+3000,Fund Balance,Equity,Credit,0.0,250000.0,0.0,250000.0
+4000,Budget Appropriation,Revenue,Credit,0.0,2434000.0,0.0,2434000.0
+5100,Salaries,Expense,Debit,599943.69,0.0,599943.69,0.0
+5200,Benefits,Expense,Debit,179983.12,0.0,179983.12,0.0
+5300,Software Licenses,Expense,Debit,59067.32,0.0,59067.32,0.0
+5400,Computer Hardware,Expense,Debit,49257.54,0.0,49257.54,0.0
+5500,Travel,Expense,Debit,39425.73,640.0,38785.73,0.0
+5600,Training,Expense,Debit,5698.83,0.0,5698.83,0.0
+5700,Office Supplies,Expense,Debit,8620.11,0.0,8620.11,0.0
+5800,Contract Services,Expense,Debit,166192.65,0.0,166192.65,0.0
+TOTAL,,,,3932048.52,3930800.52,2712221.12,2710973.12

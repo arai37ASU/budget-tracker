@@ -1,0 +1,9 @@
+account_id,account_name,annual_budget,actual_to_date,months_elapsed,average_monthly,projected_year_end,projected_variance,projected_overspend
+5100,Salaries,1250000.0,599943.69,6,99990.62,1199887.38,50112.62,False
+5200,Benefits,380000.0,179983.12,6,29997.19,359966.24,20033.76,False
+5300,Software Licenses,240000.0,59067.32,6,9844.55,118134.64,121865.36,False
+5400,Computer Hardware,150000.0,49257.54,6,8209.59,98515.08,51484.92,False
+5500,Travel,60000.0,37501.73,6,6250.29,75003.46,-15003.46,True
+5600,Training,30000.0,5698.83,6,949.8,11397.66,18602.34,False
+5700,Office Supplies,24000.0,8204.91,6,1367.48,16409.82,7590.18,False
+5800,Contract Services,300000.0,166192.65,6,27698.78,332385.3,-32385.3,True

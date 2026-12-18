@@ -1,0 +1,6 @@
+exception_type,severity,reference,description,amount
+Unbalanced transaction,High,TXN-00064,"2025-11-18 General office supplies: debits 415.20, credits 451.20. Excluded from budget figures.",-36.0
+Unbalanced transaction,High,TXN-00071,"2025-12-09 Hotel for site visit: debits 1,284.00, credits 0.00. Excluded from budget figures.",1284.0
+Over budget,High,5400,Computer Hardware: spent plus open orders is 102.8% of budget.,4257.54
+Projected overspend,Medium,5500,"Travel: at 6,250.29 a month, year-end spending reaches 75,003.46 against a budget of 60,000.00.",15003.46
+Projected overspend,Medium,5800,"Contract Services: at 27,698.78 a month, year-end spending reaches 332,385.30 against a budget of 300,000.00.",32385.3
