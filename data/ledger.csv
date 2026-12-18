@@ -1,0 +1,162 @@
+transaction_id,date,account_id,debit,credit,description
+TXN-00001,2025-07-01,1000,250000.0,0.0,Prior year fund balance carried forward
+TXN-00001,2025-07-01,3000,0.0,250000.0,Prior year fund balance carried forward
+TXN-00002,2025-07-01,1000,2434000.0,0.0,FY2026 budget appropriation
+TXN-00002,2025-07-01,4000,0.0,2434000.0,FY2026 budget appropriation
+TXN-00003,2025-07-09,5500,1951.38,0.0,Mileage reimbursement
+TXN-00003,2025-07-09,1000,0.0,1951.38,Mileage reimbursement
+TXN-00004,2025-07-11,5700,434.48,0.0,Printer paper and toner
+TXN-00004,2025-07-11,1000,0.0,434.48,Printer paper and toner
+TXN-00005,2025-07-14,5500,2089.02,0.0,Conference registration
+TXN-00005,2025-07-14,1000,0.0,2089.02,Conference registration
+TXN-00006,2025-07-15,5700,705.23,0.0,Printer paper and toner
+TXN-00006,2025-07-15,1000,0.0,705.23,Printer paper and toner
+TXN-00007,2025-07-16,5300,6446.58,0.0,Cloud storage subscription
+TXN-00007,2025-07-16,1000,0.0,6446.58,Cloud storage subscription
+TXN-00008,2025-07-20,5800,26070.02,0.0,IT support contract invoice July 2025
+TXN-00008,2025-07-20,2000,0.0,26070.02,IT support contract invoice July 2025
+TXN-00009,2025-07-22,5500,1526.06,0.0,Hotel for site visit
+TXN-00009,2025-07-22,1000,0.0,1526.06,Hotel for site visit
+TXN-00010,2025-07-23,5300,4721.19,0.0,Security scanning tool
+TXN-00010,2025-07-23,1000,0.0,4721.19,Security scanning tool
+TXN-00011,2025-07-24,5500,1428.67,0.0,Conference airfare
+TXN-00011,2025-07-24,1000,0.0,1428.67,Conference airfare
+TXN-00012,2025-07-24,5600,1985.73,0.0,Workshop registration
+TXN-00012,2025-07-24,1000,0.0,1985.73,Workshop registration
+TXN-00013,2025-07-24,5700,624.68,0.0,General office supplies
+TXN-00013,2025-07-24,1000,0.0,624.68,General office supplies
+TXN-00014,2025-07-25,5400,10750.03,0.0,Monitors and docks
+TXN-00014,2025-07-25,1000,0.0,10750.03,Monitors and docks
+TXN-00015,2025-07-30,5700,639.46,0.0,Office chairs
+TXN-00015,2025-07-30,1000,0.0,639.46,Office chairs
+TXN-00016,2025-07-31,5100,100304.72,0.0,Payroll July 2025
+TXN-00016,2025-07-31,5200,30091.42,0.0,Payroll July 2025
+TXN-00016,2025-07-31,1000,0.0,130396.14,Payroll July 2025
+TXN-00017,2025-08-02,5400,7562.52,0.0,Replacement laptops
+TXN-00017,2025-08-02,1000,0.0,7562.52,Replacement laptops
+TXN-00018,2025-08-02,5500,1089.73,0.0,Conference airfare
+TXN-00018,2025-08-02,1000,0.0,1089.73,Conference airfare
+TXN-00019,2025-08-09,5500,1943.19,0.0,Hotel for site visit
+TXN-00019,2025-08-09,1000,0.0,1943.19,Hotel for site visit
+TXN-00020,2025-08-10,2000,26070.02,0.0,Payment of contract invoice July 2025
+TXN-00020,2025-08-10,1000,0.0,26070.02,Payment of contract invoice July 2025
+TXN-00021,2025-08-10,5600,2005.55,0.0,Online course licenses
+TXN-00021,2025-08-10,1000,0.0,2005.55,Online course licenses
+TXN-00022,2025-08-11,5500,1460.51,0.0,Hotel for site visit
+TXN-00022,2025-08-11,1000,0.0,1460.51,Hotel for site visit
+TXN-00023,2025-08-14,5400,12363.62,0.0,Server memory upgrade
+TXN-00023,2025-08-14,1000,0.0,12363.62,Server memory upgrade
+TXN-00024,2025-08-14,5500,1656.97,0.0,Mileage reimbursement
+TXN-00024,2025-08-14,1000,0.0,1656.97,Mileage reimbursement
+TXN-00025,2025-08-16,5500,1429.1,0.0,Conference registration
+TXN-00025,2025-08-16,1000,0.0,1429.1,Conference registration
+TXN-00026,2025-08-20,5800,27660.44,0.0,IT support contract invoice August 2025
+TXN-00026,2025-08-20,2000,0.0,27660.44,IT support contract invoice August 2025
+TXN-00027,2025-08-25,5300,8188.1,0.0,Cloud storage subscription
+TXN-00027,2025-08-25,1000,0.0,8188.1,Cloud storage subscription
+TXN-00028,2025-08-25,5300,7505.96,0.0,Ticketing system license
+TXN-00028,2025-08-25,1000,0.0,7505.96,Ticketing system license
+TXN-00029,2025-08-27,5500,1232.22,0.0,Hotel for site visit
+TXN-00029,2025-08-27,1000,0.0,1232.22,Hotel for site visit
+TXN-00030,2025-08-31,5100,100232.16,0.0,Payroll August 2025
+TXN-00030,2025-08-31,5200,30069.65,0.0,Payroll August 2025
+TXN-00030,2025-08-31,1000,0.0,130301.81,Payroll August 2025
+TXN-00031,2025-09-01,5700,351.17,0.0,General office supplies
+TXN-00031,2025-09-01,1000,0.0,351.17,General office supplies
+TXN-00032,2025-09-03,5600,1707.55,0.0,Online course licenses
+TXN-00032,2025-09-03,1000,0.0,1707.55,Online course licenses
+TXN-00033,2025-09-08,5400,8778.41,0.0,Replacement laptops
+TXN-00033,2025-09-08,1000,0.0,8778.41,Replacement laptops
+TXN-00034,2025-09-08,5500,2119.69,0.0,Conference registration
+TXN-00034,2025-09-08,1000,0.0,2119.69,Conference registration
+TXN-00035,2025-09-10,2000,27660.44,0.0,Payment of contract invoice August 2025
+TXN-00035,2025-09-10,1000,0.0,27660.44,Payment of contract invoice August 2025
+TXN-00036,2025-09-11,5500,1201.1,0.0,Conference registration
+TXN-00036,2025-09-11,1000,0.0,1201.1,Conference registration
+TXN-00037,2025-09-14,5500,1237.81,0.0,Hotel for site visit
+TXN-00037,2025-09-14,1000,0.0,1237.81,Hotel for site visit
+TXN-00038,2025-09-17,5700,582.69,0.0,Printer paper and toner
+TXN-00038,2025-09-17,1000,0.0,582.69,Printer paper and toner
+TXN-00039,2025-09-20,5800,25855.72,0.0,IT support contract invoice September 2025
+TXN-00039,2025-09-20,2000,0.0,25855.72,IT support contract invoice September 2025
+TXN-00040,2025-09-20,5700,477.19,0.0,Office chairs
+TXN-00040,2025-09-20,1000,0.0,477.19,Office chairs
+TXN-00041,2025-09-29,5300,7021.86,0.0,Cloud storage subscription
+TXN-00041,2025-09-29,1000,0.0,7021.86,Cloud storage subscription
+TXN-00042,2025-09-30,5100,99618.26,0.0,Payroll September 2025
+TXN-00042,2025-09-30,5200,29885.48,0.0,Payroll September 2025
+TXN-00042,2025-09-30,1000,0.0,129503.74,Payroll September 2025
+TXN-00043,2025-10-01,5700,696.57,0.0,General office supplies
+TXN-00043,2025-10-01,1000,0.0,696.57,General office supplies
+TXN-00044,2025-10-05,5500,1511.11,0.0,Conference registration
+TXN-00044,2025-10-05,1000,0.0,1511.11,Conference registration
+TXN-00045,2025-10-09,5500,1935.25,0.0,Hotel for site visit
+TXN-00045,2025-10-09,1000,0.0,1935.25,Hotel for site visit
+TXN-00046,2025-10-10,2000,25855.72,0.0,Payment of contract invoice September 2025
+TXN-00046,2025-10-10,1000,0.0,25855.72,Payment of contract invoice September 2025
+TXN-00047,2025-10-10,5700,528.19,0.0,Office chairs
+TXN-00047,2025-10-10,1000,0.0,528.19,Office chairs
+TXN-00048,2025-10-14,5500,2765.54,0.0,Conference registration
+TXN-00048,2025-10-14,1000,0.0,2765.54,Conference registration
+TXN-00049,2025-10-14,1000,640.0,0.0,Refund of cancelled conference airfare
+TXN-00049,2025-10-14,5500,0.0,640.0,Refund of cancelled conference airfare
+TXN-00050,2025-10-15,5500,1193.77,0.0,Conference registration
+TXN-00050,2025-10-15,1000,0.0,1193.77,Conference registration
+TXN-00051,2025-10-17,5500,1204.18,0.0,Hotel for site visit
+TXN-00051,2025-10-17,1000,0.0,1204.18,Hotel for site visit
+TXN-00052,2025-10-20,5800,29702.45,0.0,IT support contract invoice October 2025
+TXN-00052,2025-10-20,2000,0.0,29702.45,IT support contract invoice October 2025
+TXN-00053,2025-10-21,5700,319.73,0.0,General office supplies
+TXN-00053,2025-10-21,1000,0.0,319.73,General office supplies
+TXN-00054,2025-10-22,5400,9802.96,0.0,Replacement laptops
+TXN-00054,2025-10-22,1000,0.0,9802.96,Replacement laptops
+TXN-00055,2025-10-25,5300,7313.73,0.0,Cloud storage subscription
+TXN-00055,2025-10-25,1000,0.0,7313.73,Cloud storage subscription
+TXN-00056,2025-10-31,5100,100021.85,0.0,Payroll October 2025
+TXN-00056,2025-10-31,5200,30006.56,0.0,Payroll October 2025
+TXN-00056,2025-10-31,1000,0.0,130028.41,Payroll October 2025
+TXN-00057,2025-11-03,5700,777.0,0.0,General office supplies
+TXN-00057,2025-11-03,1000,0.0,777.0,General office supplies
+TXN-00058,2025-11-04,5500,1552.54,0.0,Mileage reimbursement
+TXN-00058,2025-11-04,1000,0.0,1552.54,Mileage reimbursement
+TXN-00059,2025-11-05,5500,1088.82,0.0,Conference registration
+TXN-00059,2025-11-05,1000,0.0,1088.82,Conference registration
+TXN-00060,2025-11-06,5500,1338.08,0.0,Conference airfare
+TXN-00060,2025-11-06,1000,0.0,1338.08,Conference airfare
+TXN-00061,2025-11-09,5500,1418.01,0.0,Hotel for site visit
+TXN-00061,2025-11-09,1000,0.0,1418.01,Hotel for site visit
+TXN-00062,2025-11-10,2000,29702.45,0.0,Payment of contract invoice October 2025
+TXN-00062,2025-11-10,1000,0.0,29702.45,Payment of contract invoice October 2025
+TXN-00063,2025-11-12,5700,761.17,0.0,Printer paper and toner
+TXN-00063,2025-11-12,1000,0.0,761.17,Printer paper and toner
+TXN-00064,2025-11-18,5700,415.2,0.0,General office supplies
+TXN-00064,2025-11-18,1000,0.0,451.2,General office supplies
+TXN-00065,2025-11-20,5800,29930.9,0.0,IT support contract invoice November 2025
+TXN-00065,2025-11-20,2000,0.0,29930.9,IT support contract invoice November 2025
+TXN-00066,2025-11-26,5500,2231.64,0.0,Conference registration
+TXN-00066,2025-11-26,1000,0.0,2231.64,Conference registration
+TXN-00067,2025-11-28,5500,1537.34,0.0,Hotel for site visit
+TXN-00067,2025-11-28,1000,0.0,1537.34,Hotel for site visit
+TXN-00068,2025-11-29,5700,381.64,0.0,Printer paper and toner
+TXN-00068,2025-11-29,1000,0.0,381.64,Printer paper and toner
+TXN-00069,2025-11-30,5100,99946.22,0.0,Payroll November 2025
+TXN-00069,2025-11-30,5200,29983.87,0.0,Payroll November 2025
+TXN-00069,2025-11-30,1000,0.0,129930.09,Payroll November 2025
+TXN-00070,2025-11-30,5300,6126.23,0.0,Cloud storage subscription
+TXN-00070,2025-11-30,1000,0.0,6126.23,Cloud storage subscription
+TXN-00071,2025-12-09,5500,1284.0,0.0,Hotel for site visit
+TXN-00072,2025-12-10,2000,29930.9,0.0,Payment of contract invoice November 2025
+TXN-00072,2025-12-10,1000,0.0,29930.9,Payment of contract invoice November 2025
+TXN-00073,2025-12-13,5700,382.41,0.0,Printer paper and toner
+TXN-00073,2025-12-13,1000,0.0,382.41,Printer paper and toner
+TXN-00074,2025-12-16,5300,6309.44,0.0,Ticketing system license
+TXN-00074,2025-12-16,1000,0.0,6309.44,Ticketing system license
+TXN-00075,2025-12-20,5800,26973.12,0.0,IT support contract invoice December 2025
+TXN-00075,2025-12-20,2000,0.0,26973.12,IT support contract invoice December 2025
+TXN-00076,2025-12-29,5700,543.3,0.0,General office supplies
+TXN-00076,2025-12-29,1000,0.0,543.3,General office supplies
+TXN-00077,2025-12-31,5100,99820.48,0.0,Payroll December 2025
+TXN-00077,2025-12-31,5200,29946.14,0.0,Payroll December 2025
+TXN-00077,2025-12-31,1000,0.0,129766.62,Payroll December 2025
+TXN-00078,2025-12-31,5300,5434.23,0.0,Security scanning tool
+TXN-00078,2025-12-31,1000,0.0,5434.23,Security scanning tool

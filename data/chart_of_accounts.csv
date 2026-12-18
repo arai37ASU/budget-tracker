@@ -1,0 +1,13 @@
+account_id,account_name,account_type
+1000,Cash,Asset
+2000,Accounts Payable,Liability
+3000,Fund Balance,Equity
+4000,Budget Appropriation,Revenue
+5100,Salaries,Expense
+5200,Benefits,Expense
+5300,Software Licenses,Expense
+5400,Computer Hardware,Expense
+5500,Travel,Expense
+5600,Training,Expense
+5700,Office Supplies,Expense
+5800,Contract Services,Expense

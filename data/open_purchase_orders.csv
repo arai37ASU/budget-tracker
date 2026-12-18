@@ -1,0 +1,6 @@
+po_number,account_id,vendor,description,order_date,open_amount
+PO-26-0141,5400,Summit Tech Supply,"Laptop refresh, 40 units",2025-11-12,62000.0
+PO-26-0157,5400,Bluepeak Networks,Network switches for building B,2025-12-03,43000.0
+PO-26-0122,5800,Clearwater Security Group,"Security audit, phase 2",2025-10-20,45000.0
+PO-26-0163,5300,Ledgerline Software,Reporting tool annual renewal,2025-12-15,18000.0
+PO-26-0118,5600,Harbor Learning,Spring cloud training cohort,2025-10-02,4500.0
