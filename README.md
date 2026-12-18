@@ -1,83 +1,68 @@
 # budget-tracker
 
-A small financial reporting tool for one department's fiscal year. It reads a
-chart of accounts, an annual budget, a double-entry general ledger and a list
-of open purchase orders, then:
+A small reporting tool for a department budget. It takes a chart of accounts,
+an annual budget, a general ledger and a list of open purchase orders, and
+produces a trial balance, a budget vs actual report, a year-end forecast and a
+list of exceptions.
 
-- checks that every transaction balances (debits equal credits) and flags the ones that don't
-- builds a trial balance
-- compares spending plus open purchase orders (encumbrances) to budget, with remaining balance and percent used
-- forecasts year-end spending from the average monthly spend and flags accounts on pace to overspend
-- writes the results to CSV files in `output/`
+The data is generated. It's modeled on a university department: fiscal year
+2026 runs July 2025 to June 2026, and the reports are run at the end of
+December, halfway through the year.
 
-The sample data is generated, not real. It is set up like a university or
-state agency department: fiscal year 2026 runs July 1, 2025 to June 30, 2026,
-and the reports are run at the end of December, six months in.
+## Running it
 
-## Project layout
-
-```
-budget-tracker/
-├── data/                      input CSVs (made by generate_data.py)
-├── output/                    reports (made by report.py)
-├── src/
-│   ├── config.py              file paths, fiscal year, as-of date
-│   ├── generate_data.py       creates the sample data
-│   ├── ledger.py              double-entry checks and trial balance
-│   ├── budget.py              budget vs actual, encumbrances, forecast
-│   └── report.py              runs everything and writes the reports
-├── tests/                     pytest tests
-├── pytest.ini
-└── requirements.txt
-```
-
-## How to run
-
-Requires Python 3.10 or later.
+Needs Python 3.10+.
 
 ```bash
 python3 -m venv .venv
 source .venv/bin/activate
 pip install -r requirements.txt
 
-python src/generate_data.py   # writes data/*.csv
-python src/report.py          # writes output/*.csv
-pytest                        # 14 tests
+python src/generate_data.py
+python src/report.py
+pytest
 ```
 
-## Input data
+`generate_data.py` writes four CSVs to `data/` and `report.py` writes four
+reports to `output/`.
 
-| File | Columns | What it is |
-|---|---|---|
-| `chart_of_accounts.csv` | account_id, account_name, account_type | 12 accounts: cash, accounts payable, fund balance, appropriation revenue and 8 expense accounts |
-| `budget.csv` | fiscal_year, account_id, annual_budget | approved budget for each expense account |
-| `ledger.csv` | transaction_id, date, account_id, debit, credit, description | one row per journal line; a transaction has two or more lines |
-| `open_purchase_orders.csv` | po_number, account_id, vendor, description, order_date, open_amount | orders placed but not yet paid |
+## Files
 
-The ledger includes monthly payroll (one transaction with salary and benefit
-debits and a single cash credit), contract invoices booked to accounts payable
-and paid the next month, routine purchases, and a travel refund. Two
-transactions contain deliberate keying mistakes: a supplies purchase with the
-digits transposed on the credit side (415.20 debited, 451.20 credited) and a
-hotel charge whose credit line was never entered.
+- `src/config.py`: paths, fiscal year start, as-of date
+- `src/generate_data.py`: builds the sample data (seeded, so it's the same every run)
+- `src/ledger.py`: double-entry checks and the trial balance
+- `src/budget.py`: budget vs actual, encumbrances, forecast
+- `src/report.py`: loads the data, runs everything, writes the CSVs
+- `tests/`: 14 pytest tests
+
+The input files:
+
+- `chart_of_accounts.csv`: account_id, account_name, account_type
+- `budget.csv`: fiscal_year, account_id, annual_budget
+- `ledger.csv`: transaction_id, date, account_id, debit, credit, description (one row per line, so a transaction has 2+ rows)
+- `open_purchase_orders.csv`: po_number, account_id, vendor, description, order_date, open_amount
+
+The ledger has monthly payroll, a support contract that's invoiced into
+accounts payable and paid the following month, everyday purchases, and one
+refund. I also put two mistakes in on purpose. One is a supplies purchase
+where the credit was keyed as 451.20 instead of 415.20. The other is a hotel
+charge with no credit line at all.
 
 ## Example output
 
 ```
 $ python src/report.py
-FY2026 reports as of 2025-12-31 (6 of 12 months)
-Trial balance: debits 2,712,221.12, credits 2,710,973.12, difference 1,248.00
+FY2026 as of 2025-12-31 (6 months)
+Trial balance: debits 2,712,221.12  credits 2,710,973.12  diff 1,248.00
 Unbalanced transactions: 2
-Accounts over budget (incl. open POs): 1
-Accounts projected to overspend: 2
-Exceptions written: 5
-Reports saved to .../budget-tracker/output
+Over budget: 1
+Projected to overspend: 2
+Wrote 4 reports to .../budget-tracker/output
 ```
 
-The trial balance is off by 1,248.00, which is the 1,284.00 missing credit
-minus the 36.00 transposition error.
+The 1,248.00 difference is the missing 1,284.00 credit minus the 36.00 typo.
 
-`output/budget_vs_actual.csv`
+budget_vs_actual.csv:
 
 | account | budget | actual | encumbered | remaining | % used | status |
 |---|---:|---:|---:|---:|---:|---|
@@ -90,76 +75,55 @@ minus the 36.00 transposition error.
 | Office Supplies | 24,000 | 8,204.91 | 0 | 15,795.09 | 34.2 | Within budget |
 | Contract Services | 300,000 | 166,192.65 | 45,000 | 88,807.35 | 70.4 | Within budget |
 
-`output/year_end_forecast.csv` (accounts flagged)
+exceptions.csv:
 
-| account | budget | actual to date | avg monthly | projected year-end | variance |
-|---|---:|---:|---:|---:|---:|
-| Travel | 60,000 | 37,501.73 | 6,250.29 | 75,003.46 | -15,003.46 |
-| Contract Services | 300,000 | 166,192.65 | 27,698.78 | 332,385.30 | -32,385.30 |
+```
+exception_type,severity,reference,description,amount
+Unbalanced transaction,High,TXN-00064,"General office supplies on 2025-11-18: debits 415.20, credits 451.20",-36.0
+Unbalanced transaction,High,TXN-00071,"Hotel for site visit on 2025-12-09: debits 1284.00, credits 0.00",1284.0
+Over budget,High,5400,Computer Hardware is at 102.8% including open POs,4257.54
+Projected overspend,Medium,5500,Travel projected at 75003.46 vs budget 60000.00,15003.46
+Projected overspend,Medium,5800,Contract Services projected at 332385.30 vs budget 300000.00,32385.3
+```
 
-`output/exceptions.csv`
+Hardware is spending at a normal pace, but $105k of laptops and switches are
+on order and haven't been paid yet, which puts it over. Travel and contract
+services are fine today and will run out before June if nothing changes.
 
-| type | severity | reference | amount |
-|---|---|---|---:|
-| Unbalanced transaction | High | TXN-00064 | -36.00 |
-| Unbalanced transaction | High | TXN-00071 | 1,284.00 |
-| Over budget | High | 5400 | 4,257.54 |
-| Projected overspend | Medium | 5500 | 15,003.46 |
-| Projected overspend | Medium | 5800 | 32,385.30 |
+## Design notes
 
-Each exception also has a one-line description, for example
-"Travel: at 6,250.29 a month, year-end spending reaches 75,003.46 against a
-budget of 60,000.00."
+Balance is checked per transaction. Checking only total debits against total
+credits misses two errors that go in opposite directions, and there's a test
+for that case.
 
-The three account-level flags show three different situations. Hardware has
-a normal spending pace but $105,000 of open orders put it over budget.
-Travel and Contract Services are inside their budgets today but are spending
-fast enough to exceed them by June.
+Amounts are rounded to cents before comparing, because floats don't add up
+exactly (0.1 + 0.2 != 0.3). For a real system I'd store integer cents or use
+`Decimal`, but rounding is enough at this size.
 
-## Design choices
+Unbalanced transactions stay in the trial balance and are left out of the
+budget numbers. I wanted the trial balance to show what was actually posted,
+imbalance included. For the budget, though, a half-entered charge shouldn't
+count until someone fixes it. A real accounting system would refuse to post
+these in the first place, but a tool that reads exported files can't assume
+that.
 
-**Balance is checked per transaction, not just overall.** Two mistakes in
-opposite directions can cancel in the grand total while both transactions are
-wrong. `ledger_is_balanced` fails if any single transaction is off, and a test
-covers the offsetting case.
+Open purchase orders count against the budget. The money isn't spent yet but
+it's promised, which is how university and government budget offices report
+available balance. So committed = actual + encumbered, and remaining and
+percent used are based on committed.
 
-**Amounts are compared after rounding to cents.** Money is stored as floats,
-and `0.10 + 0.20` is `0.30000000000000004` in floating point. Rounding the
-difference to two decimals before comparing avoids false alarms. A larger
-system would store integer cents or use `Decimal`.
+The forecast leaves purchase orders out. It's just actual / months elapsed *
+12. Those POs will be paid during the same months the forecast is already
+projecting, so adding them would count the money twice.
 
-**Unbalanced transactions stay in the trial balance but are left out of the
-budget figures.** The trial balance should show the ledger as posted, so the
-imbalance is visible there. Budget numbers use only balanced transactions, so
-a half-entered charge cannot inflate or hide spending until someone fixes it.
-Both bad transactions are listed in `exceptions.csv`. In a real accounting
-system the posting step would reject them, but a reporting tool that reads
-exported files has to handle them.
+The forecast is a straight line, so it only works for spending that's roughly
+even month to month, like payroll. Something like an annual license paid every
+July would throw it off. Using last year's monthly pattern would fix that if
+there were prior-year data.
 
-**Encumbrances count against the budget.** A purchase order is not spending
-yet, but the money is promised. Committed = actual + encumbered, and remaining
-and percent used are based on committed. This matches how public-sector and
-university budget offices report available balance.
+An account is marked "Near limit" at 90% committed. That's a judgment call and
+it's set in `budget.py`.
 
-**The forecast uses spending only, not open orders.** Projected year-end is
-`actual to date / months elapsed * 12`. Purchase orders are paid out of the
-same future months the run rate already projects, so adding them would count
-that spending twice. The two checks answer different questions: "have we
-already promised more than we have?" and "at this pace, will we run out?"
-
-**Known limits of a straight-line forecast.** It assumes spending is even
-across the year. That works for payroll and monthly contracts. It misleads for
-lumpy spending, such as an annual license renewal paid in July or travel that
-peaks before a spring conference. Seasonal weights from prior years would be
-the next improvement.
-
-**Status thresholds.** An account is "Over budget" when committed spending is
-above budget and "Near limit" at 90% or more. The 90% line is a common
-early-warning point and is set in `budget.py` as `NEAR_LIMIT_PERCENT`.
-
-**Plain functions over DataFrames.** Each step is a small function that takes
-DataFrames and returns one. `report.py` is the only file that reads or writes
-files, so the logic can be tested with tiny hand-built tables and no file I/O.
-
-**Seeded data.** `generate_data.py` uses `numpy.random.default_rng(42)`, so
-every run produces the same files and the example output above stays correct.
+`report.py` is the only file that reads or writes files. Everything else
+takes DataFrames and returns DataFrames, which is why the tests can use small
+hand-made tables.
