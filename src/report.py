@@ -1,4 +1,4 @@
-"""Run all the checks and write the reports to output/.
+"""Run all the checks and write the reports and charts to output/.
 
 Usage: python src/report.py
 """
@@ -6,6 +6,7 @@ Usage: python src/report.py
 import pandas as pd
 
 from budget import actual_spending, budget_vs_actual, encumbrances_by_account, forecast_year_end, months_elapsed
+from charts import write_charts
 from config import AS_OF_DATE, DATA_DIR, FISCAL_YEAR, FISCAL_YEAR_START, OUTPUT_DIR
 from ledger import (balanced_entries_only, find_unbalanced_transactions, find_unknown_accounts,
                     load_ledger, trial_balance, trial_balance_totals)
@@ -78,7 +79,8 @@ def main():
 
     # The trial balance uses every posted line so the imbalance shows up.
     # Budget numbers skip unbalanced transactions until someone fixes them.
-    actual = actual_spending(balanced_entries_only(ledger), accounts)
+    clean = balanced_entries_only(ledger)
+    actual = actual_spending(clean, accounts)
     bva = budget_vs_actual(budget, accounts, actual, encumbrances_by_account(pos))
     forecast = forecast_year_end(budget, accounts, actual, months)
     exceptions = build_exceptions(unbalanced, unknown, bva, forecast)
@@ -88,6 +90,7 @@ def main():
     bva.to_csv(OUTPUT_DIR / "budget_vs_actual.csv", index=False)
     forecast.to_csv(OUTPUT_DIR / "year_end_forecast.csv", index=False)
     exceptions.to_csv(OUTPUT_DIR / "exceptions.csv", index=False)
+    write_charts(clean, accounts, budget, bva, forecast, FISCAL_YEAR_START, months, OUTPUT_DIR / "charts")
 
     debits, credits = trial_balance_totals(tb)
     print(f"FY{FISCAL_YEAR} as of {AS_OF_DATE:%Y-%m-%d} ({months} months)")
@@ -95,7 +98,7 @@ def main():
     print(f"Unbalanced transactions: {len(unbalanced)}")
     print(f"Over budget: {(bva['status'] == 'Over budget').sum()}")
     print(f"Projected to overspend: {forecast['projected_overspend'].sum()}")
-    print(f"Wrote 4 reports to {OUTPUT_DIR}")
+    print(f"Wrote 4 reports and charts to {OUTPUT_DIR}")
 
 
 if __name__ == "__main__":

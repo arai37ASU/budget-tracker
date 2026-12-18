@@ -23,8 +23,8 @@ python src/report.py
 pytest
 ```
 
-`generate_data.py` writes four CSVs to `data/` and `report.py` writes four
-reports to `output/`.
+`generate_data.py` writes four CSVs to `data/`. `report.py` writes four
+reports to `output/` and three charts to `output/charts/`.
 
 ## Files
 
@@ -33,7 +33,8 @@ reports to `output/`.
 - `src/ledger.py`: double-entry checks and the trial balance
 - `src/budget.py`: budget vs actual, encumbrances, forecast
 - `src/report.py`: loads the data, runs everything, writes the CSVs
-- `tests/`: 14 pytest tests
+- `src/charts.py`: matplotlib charts saved as PNGs
+- `tests/`: 15 pytest tests
 
 The input files:
 
@@ -47,6 +48,24 @@ accounts payable and paid the following month, everyday purchases, and one
 refund. I also put two mistakes in on purpose. One is a supplies purchase
 where the credit was keyed as 451.20 instead of 415.20. The other is a hotel
 charge with no credit line at all.
+
+## Charts
+
+How much of each budget is already used up, split into money spent and money
+on order. The dashed line is how far into the year we are.
+
+![Budget committed so far](output/charts/budget_usage.png)
+
+Where each account ends up in June if it keeps spending at its current
+monthly average.
+
+![Year-end forecast](output/charts/year_end_forecast.png)
+
+The two accounts on pace to overspend, month by month. Travel has been ahead
+of an even pace since July. Contract services is only slightly ahead, but the
+gap adds up to about $32k by year end.
+
+![Monthly trend](output/charts/monthly_trend.png)
 
 ## Example output
 
